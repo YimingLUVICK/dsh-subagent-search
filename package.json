@@ -1,0 +1,30 @@
+{
+  "name": "dsh-subagent-search",
+  "version": "0.1.0",
+  "description": "Search the saved context and metadata of direct child sessions in DeepSeek Harness",
+  "type": "module",
+  "exports": {
+    ".": "./src/host.mjs",
+    "./client": "./src/client.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "cordis.patch.yml"],
+  "scripts": {
+    "test": "node --test",
+    "package": "node -e \"require('node:fs').mkdirSync('dist',{recursive:true})\" && npm pack --pack-destination dist"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-subagent"]
+    }
+  }
+}
