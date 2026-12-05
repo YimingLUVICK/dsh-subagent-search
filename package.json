@@ -2,6 +2,11 @@
   "name": "dsh-subagent-search",
   "version": "0.1.0",
   "description": "Search the saved context and metadata of direct child sessions in DeepSeek Harness",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YimingLUVICK/dsh-subagent-search.git"
+  },
+  "keywords": ["dsh-plugin", "deepseek-harness"],
   "type": "module",
   "exports": {
     ".": "./src/host.mjs",

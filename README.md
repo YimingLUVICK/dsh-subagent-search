@@ -10,7 +10,9 @@
 
 ## 安装
 
-适配 **DeepSeek Harness Desktop / Web 0.2.2-rc.5**。从源码打包需要 **Node.js 22.19 或更高版本**。
+适配 **DeepSeek Harness Desktop / Web 0.2.2-rc.5**。从 [GitHub Releases](https://github.com/YimingLUVICK/dsh-subagent-search/releases) 下载 `.tgz`，在 Harness 的「插件」页添加并启用。也可在 DSH Market 搜索 `dsh-subagent-search`，以社区目录的收录状态为准。
+
+从源码打包需要 **Node.js 22.19 或更高版本**。
 
 ```bash
 git clone https://github.com/YimingLUVICK/dsh-subagent-search.git
@@ -58,3 +60,9 @@ npm run package
 | [host.mjs](src/host.mjs) | 确定子会话范围、分批读取日志和返回命中 |
 | [context.mjs](src/context.mjs) | 提取日志中的可查内容并标明来源 |
 | [search.mjs](src/search.mjs) | 匹配全部关键词并选取命中片段 |
+
+## 发布
+
+提交 `package.json` 中的新版本后，推送同名的版本标签（例如 `v0.1.1`）。GitHub Actions 会运行测试、打包并发布带 `.tgz` 的 Release。
+
+如需同时发布 npm，先在 npm 包设置中将本仓库的 `release.yml` 注册为 [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/)，再将 GitHub Actions 仓库变量 `PUBLISH_TO_NPM` 设为 `true`。
